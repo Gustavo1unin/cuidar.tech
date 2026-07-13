@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Idosos - CuidarTech{% endblock %}
+
+{% block header %}
+<div class="page-header d-flex flex-column flex-md-row align-items-center gap-4">
+  <img src="{{ url_for('static', filename='img/idoso.svg') }}" alt="Ícone de Idosos" class="page-icon">
+  <div>
+    <h1>Idosos</h1>
+    <p class="mb-0">Registre e gerencie o quadro de idosos com dados completos e contato familiar direto.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Lista de idosos</h2>
+  <a class="btn btn-primary" href="{{ url_for('idosos.novo') }}">Novo idoso</a>
+</div>
+
+<form class="row g-2 mb-4" method="GET" action="{{ url_for('idosos.listar') }}">
+  <div class="col-md-10">
+    <div class="input-group">
+      <span class="input-group-text bg-white border-end-0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6c757d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <input class="form-control border-start-0" type="search" name="busca" value="{{ busca }}" placeholder="Pesquisar por nome">
+    </div>
+  </div>
+  <div class="col-md-2">
+    <button class="btn btn-outline-primary w-100" type="submit">Buscar</button>
+  </div>
+</form>
+
+<div class="table-responsive">
+  <table class="table table-striped table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Idade</th>
+        <th>Sexo</th>
+        <th>CPF</th>
+        <th>Tipo sanguíneo</th>
+        <th>Contato</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for idoso in idosos %}
+      <tr>
+        <td>{{ idoso.id }}</td>
+        <td>{{ idoso.nome }}</td>
+        <td>{{ idoso.idade }}</td>
+        <td>{{ idoso.sexo }}</td>
+        <td>{{ idoso.cpf }}</td>
+        <td>{{ idoso.tipo_sanguineo }}</td>
+        <td>{{ idoso.contato_familiar }}</td>
+        <td>
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('idosos.editar', id=idoso.id) }}">Editar</a>
+          <form class="d-inline" action="{{ url_for('idosos.excluir', id=idoso.id) }}" method="POST" onsubmit="return confirm('Excluir este idoso?');">
+            <button class="btn btn-sm btn-danger">Excluir</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="8" class="text-center py-4">Nenhum idoso encontrado.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

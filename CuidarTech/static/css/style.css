@@ -1,0 +1,156 @@
+body {
+  background: #eef4fb;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #2c3e50;
+}
+
+.navbar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  color: #ffffff !important;
+}
+
+footer {
+  background: transparent;
+}
+
+.page-header {
+  background: #ffffff;
+  border: 1px solid rgba(44, 62, 80, 0.08);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 24px 50px rgba(44, 62, 80, 0.05);
+}
+
+.page-header .page-icon {
+  width: 84px;
+  height: 84px;
+}
+
+.page-header h1,
+.page-header h2 {
+  margin-bottom: 0.35rem;
+}
+
+.card-counter {
+  border-radius: 24px;
+  overflow: hidden;
+  min-height: 160px;
+  box-shadow: 0 24px 50px rgba(44, 62, 80, 0.08);
+}
+
+.card-counter .card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.75rem;
+}
+
+.card-counter .card-title {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.65rem;
+}
+
+.card-counter .card-text {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.table th,
+.table td {
+  vertical-align: middle;
+}
+
+.table thead {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.table-responsive {
+  border: 1px solid rgba(44, 62, 80, 0.08);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 14px 28px rgba(44, 62, 80, 0.04);
+}
+
+.card-hero {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 1.5rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 24px 50px rgba(44, 62, 80, 0.06);
+}
+
+.card-hero img {
+  max-width: 180px;
+}
+
+.hero-label {
+  font-size: 0.95rem;
+  color: #556a7a;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 0.75rem;
+}
+
+.btn-primary {
+  border-radius: 999px;
+  padding: 0.9rem 1.6rem;
+}
+
+.btn-outline-primary {
+  border-radius: 999px;
+}
+
+.input-group-text {
+  border-radius: 1rem 0 0 1rem;
+  border-right: 0;
+}
+
+.form-control,
+.form-select {
+  border-radius: 0 1rem 1rem 0;
+}
+
+.form-control.border-start-0 {
+  border-left: 0;
+}
+
+.card.shadow-sm {
+  border-radius: 20px;
+}
+
+.bg-soft-primary {
+  background: rgba(13, 110, 253, 0.08);
+}
+
+.bg-soft-success {
+  background: rgba(25, 135, 84, 0.08);
+}
+
+.bg-soft-warning {
+  background: rgba(255, 193, 7, 0.12);
+}
+
+.bg-soft-info {
+  background: rgba(13, 202, 240, 0.12);
+}
+
+.bg-soft-secondary {
+  background: rgba(108, 117, 125, 0.12);
+}
