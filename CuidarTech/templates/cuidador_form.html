@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ 'Editar Cuidador' if cuidador else 'Novo Cuidador' }}{% endblock %}
+
+{% block header %}
+<div class="page-header d-flex flex-column flex-md-row align-items-center gap-4">
+  <img src="{{ url_for('static', filename='img/cuidadores.svg') }}" alt="Formulário de Cuidador" class="page-icon">
+  <div>
+    <h1>{{ 'Editar Cuidador' if cuidador else 'Novo Cuidador' }}</h1>
+    <p class="mb-0">Cadastre ou atualize os dados do cuidador para acompanhar a escala e o suporte aos idosos.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form method="POST" action="{{ url_for('cuidadores.atualizar', id=cuidador.id) if cuidador else url_for('cuidadores.salvar') }}">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Nome</label>
+          <input type="text" class="form-control" name="nome" required value="{{ cuidador.nome if cuidador else '' }}">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">CPF</label>
+          <input type="text" class="form-control" name="cpf" required value="{{ cuidador.cpf if cuidador else '' }}">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Telefone</label>
+          <input type="text" class="form-control" name="telefone" required value="{{ cuidador.telefone if cuidador else '' }}">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" name="email" required value="{{ cuidador.email if cuidador else '' }}">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Cargo</label>
+          <input type="text" class="form-control" name="cargo" required value="{{ cuidador.cargo if cuidador else '' }}">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Turno</label>
+          <input type="text" class="form-control" name="turno" required value="{{ cuidador.turno if cuidador else '' }}">
+        </div>
+      </div>
+      <div class="mt-4 d-flex gap-2">
+        <button class="btn btn-primary">Salvar</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('cuidadores.listar') }}">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
